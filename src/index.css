@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode variant (dark:) in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* CTS design tokens (Tailwind v4 theme) — light (default) */
+@theme {
+  --color-background: #f7f6fb;
+  --color-foreground: #1c1a26;
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1a26;
+  --color-primary: #635a91;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #edeaf7;
+  --color-secondary-foreground: #5f5b75;
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: #5f5b75;
+  --color-accent: #635a91;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e3dfef;
+  --color-input: #e3dfef;
+  --color-ring: #635a91;
+  --radius: 0.5rem;
+
+  --color-sage: #3d7a66;
+  --color-sage-foreground: #ffffff;
+  --color-pain-mid: #b7b0d6;
+  --color-pain-mid-foreground: #1c1a26;
+  --color-amber: #9c6b2d;
+  --color-amber-foreground: #ffffff;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  .dark {
+    --color-background: #121118;
+    --color-foreground: #f1eff8;
+    --color-card: #1b1924;
+    --color-card-foreground: #f1eff8;
+    --color-primary: #786fa6;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #9b94c4;
+    --color-secondary-foreground: #1c1a26;
+    --color-muted: #2a2d3e;
+    --color-muted-foreground: #a6a1bc;
+    --color-accent: #786fa6;
+    --color-accent-foreground: #ffffff;
+    --color-destructive: #f87171;
+    --color-destructive-foreground: #ffffff;
+    --color-border: #2c283d;
+    --color-input: #2c283d;
+    --color-ring: #786fa6;
+
+    --color-sage: #68a691;
+    --color-sage-foreground: #ffffff;
+    --color-pain-mid: #6d6495;
+    --color-pain-mid-foreground: #f1eff8;
+    --color-amber: #c99b63;
+    --color-amber-foreground: #ffffff;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100vh;
+  }
+
+  /* Focus-visible ring for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- CTS exercise demo animations (2–4 s loops) --- */
+@keyframes wrist-extend {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes wrist-flex {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes tendon-glide {
+  0%, 100% { transform: scaleY(1); }
+  40%, 60% { transform: scaleY(0.55); }
+}
+@keyframes thumb-pinky {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(7px); }
+  50% { transform: translateX(14px); }
+  75% { transform: translateX(7px); }
+}
+@keyframes finger-lift {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-9px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(120, 111, 166, 0.6); }
+  50% { opacity: 0.55; transform: scale(1.2); box-shadow: 0 0 0 10px rgba(120, 111, 166, 0); }
+}
+@keyframes eq-bar {
+  0%, 100% { height: 4px; opacity: 0.5; }
+  50% { height: 14px; opacity: 1; }
+}
+
+.ex-demo { animation: 2.2s ease-in-out infinite; transform-origin: center; }
+.ex-wrist-extend { animation-name: wrist-extend; }
+.ex-wrist-flex { animation-name: wrist-flex; }
+.ex-tendon-glide { animation-name: tendon-glide; }
+.ex-thumb-pinky { animation-name: thumb-pinky; }
+.ex-finger-lift { animation-name: finger-lift; }
+
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+.eq-bar { animation: eq-bar 0.5s ease-in-out infinite; }
+
+.btn-press:active { transform: scale(0.97); }
+
+/* --- Glow + ripple for primary buttons --- */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 0 1px rgba(120, 111, 166, 0.35), 0 6px 18px -6px rgba(120, 111, 166, 0.55);
+  filter: brightness(1.05);
+}
+.btn-glow:active {
+  box-shadow: 0 0 0 1px rgba(120, 111, 166, 0.5), 0 0 24px 2px rgba(155, 148, 196, 0.45);
+}
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(155, 148, 196, 0.45) 0%, transparent 60%);
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+}
+.btn-glow:active::after {
+  animation: ripple-glow 0.3s ease-out;
+}
+
+/* --- Shared ripple + soft glow utility for ALL buttons --- */
+.fk-ripple {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+.fk-ripple:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px rgba(120, 111, 166, 0.3), 0 4px 14px -4px rgba(120, 111, 166, 0.45);
+  filter: brightness(1.04);
+}
+.fk-ripple:active:not(:disabled) {
+  box-shadow: 0 0 0 1px rgba(120, 111, 166, 0.45), 0 0 20px 2px rgba(155, 148, 196, 0.4);
+}
+.fk-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(155, 148, 196, 0.4) 0%, transparent 62%);
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.fk-ripple:active:not(:disabled)::after {
+  animation: ripple-glow 0.3s ease-out;
+}
+
+@layer components {
+  button:not([data-no-ripple]):not(:disabled),
+  .fk-ripple {
+    /* base handled by class; ensure relative positioning */
+  }
+  button:not([data-no-ripple]) {
+    position: relative;
+    overflow: hidden;
+  }
+  button:not([data-no-ripple]):hover {
+    box-shadow: 0 0 0 1px rgba(120, 111, 166, 0.3), 0 4px 14px -4px rgba(120, 111, 166, 0.45);
+    filter: brightness(1.04);
+  }
+  button:not([data-no-ripple]):active {
+    box-shadow: 0 0 0 1px rgba(120, 111, 166, 0.45), 0 0 20px 2px rgba(155, 148, 196, 0.4);
+  }
+  button:not([data-no-ripple])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(155, 148, 196, 0.4) 0%, transparent 62%);
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  button:not([data-no-ripple]):active::after {
+    animation: ripple-glow 0.3s ease-out;
+  }
+}
+
+@keyframes ripple-glow {
+  0% { opacity: 0.7; transform: scale(0); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow,
+  .btn-glow::after,
+  .fk-ripple,
+  .fk-ripple::after,
+  button:not([data-no-ripple]),
+  button:not([data-no-ripple])::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-demo, .pulse-dot, .eq-bar { animation: none !important; }
+  .btn-press:active { transform: none !important; }
+}
